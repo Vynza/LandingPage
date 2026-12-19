@@ -1,4 +1,6 @@
 # LandingPage
+
+Set VITE_WEB_URL and VITE_ADMIN_URL to the deployed HTTP(S) addresses before running `npm.cmd run build`. Production hides links with missing destinations. Local development uses ports 3000 and 3001.
 VYNZA Official Website
 # 🚀 VYNZA LandingPage
 

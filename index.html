@@ -5,23 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>VYNZA — Feel Every Beat | Official Music Streaming</title>
     <link rel="stylesheet" href="./css/style.css" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              vynza: {
-                purple: '#8B5CF6',
-                dark: '#08080C',
-                card: '#12121A',
-                border: '#20202C'
-              }
-            }
-          }
-        }
-      }
-    </script>
   </head>
   <body class="bg-[#08080c] text-zinc-100 selection:bg-purple-600 selection:text-white">
     <!-- Navigation -->
@@ -39,14 +22,13 @@
 
         <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-zinc-300">
           <a href="#features" class="hover:text-purple-400 transition">Features</a>
-          <a href="#preview" class="hover:text-purple-400 transition">Experience</a>
+          <a href="#preview-btn" class="hover:text-purple-400 transition">Experience</a>
           <a href="#apps" class="hover:text-purple-400 transition">Platforms</a>
-          <a href="#faq" class="hover:text-purple-400 transition">FAQ</a>
         </nav>
 
         <div class="hidden md:flex items-center space-x-4">
           <a
-            href="http://localhost:3000"
+            data-app="web"
             target="_blank"
             class="px-5 py-2.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold shadow-lg shadow-purple-600/30 transition transform hover:-translate-y-0.5"
           >
@@ -62,10 +44,9 @@
       <!-- Mobile Menu -->
       <div id="mobile-menu" class="hidden md:hidden bg-[#0e0e15] border-b border-zinc-800 px-6 py-4 space-y-3">
         <a href="#features" class="block text-sm text-zinc-300">Features</a>
-        <a href="#preview" class="block text-sm text-zinc-300">Experience</a>
+        <a href="#preview-btn" class="block text-sm text-zinc-300">Experience</a>
         <a href="#apps" class="block text-sm text-zinc-300">Platforms</a>
-        <a href="#faq" class="block text-sm text-zinc-300">FAQ</a>
-        <a href="http://localhost:3000" target="_blank" class="block w-full py-2 text-center rounded-lg bg-purple-600 text-xs font-bold text-white">
+        <a data-app="web" target="_blank" class="block w-full py-2 text-center rounded-lg bg-purple-600 text-xs font-bold text-white">
           Launch Web Player
         </a>
       </div>
@@ -92,7 +73,7 @@
 
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
-            href="http://localhost:3000"
+            data-app="web"
             target="_blank"
             class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-sm shadow-xl shadow-purple-600/30 transition transform hover:-translate-y-0.5"
           >
@@ -160,18 +141,18 @@
 
         <div class="flex flex-wrap items-center justify-center gap-6">
           <a
-            href="https://github.com/Vynza/AndroidApp/releases/download/v1.0.0/vynza-music-app-v1.0.0.apk"
+            href="https://github.com/Vynza/AndroidApp/releases"
             class="flex items-center space-x-3 px-6 py-4 rounded-xl bg-gradient-to-r from-purple-700 to-indigo-600 hover:from-purple-600 hover:to-indigo-500 text-white font-bold shadow-lg shadow-purple-600/30 transition transform hover:-translate-y-0.5"
           >
             <span class="text-2xl">📥</span>
             <div class="text-left">
-              <div class="text-[10px] text-purple-200 uppercase font-semibold">Direct APK Download</div>
-              <div class="text-sm font-bold text-white">Download Android App (.apk)</div>
+              <div class="text-[10px] text-purple-200 uppercase font-semibold">GitHub Releases</div>
+              <div class="text-sm font-bold text-white">Android releases</div>
             </div>
           </a>
 
           <a
-            href="http://localhost:3000"
+            data-app="web"
             target="_blank"
             class="flex items-center space-x-3 px-6 py-4 rounded-xl bg-[#14141e] border border-zinc-700 hover:border-purple-500 transition"
           >
@@ -183,7 +164,7 @@
           </a>
 
           <a
-            href="http://localhost:3001"
+            data-app="admin"
             target="_blank"
             class="flex items-center space-x-3 px-6 py-4 rounded-xl bg-[#14141e] border border-zinc-700 hover:border-purple-500 transition"
           >
