@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -59,6 +60,21 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
+
+      # Branch publishing also starts a Pages run on push. Publish the built
+      # application last while the repository still has that source enabled.
+      - name: Wait for the branch Pages run
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..40}; do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA" \
+              --jq '.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment") | .status')
+            if [[ -z "$state" || "$state" == "completed" ]]; then exit 0; fi
+            sleep 5
+          done
+          exit 1
 
   deploy:
     environment:
