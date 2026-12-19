@@ -32,7 +32,28 @@ jobs:
         run: npm ci
 
       - name: Build site
+        env:
+          VITE_WEB_URL: https://vynza.github.io/LandingPage/player/
+          VITE_PREVIEW_URL: ./player/demo/1.wav
         run: npm run build
+
+      - name: Check out tested player
+        uses: actions/checkout@v4
+        with:
+          repository: Vynza/WebApp
+          ref: 6a8fd193d9b286ef825c4f26a83e3dc58a6f87d7
+          path: player-source
+          persist-credentials: false
+
+      - name: Build guest player
+        working-directory: player-source
+        env:
+          VITE_DEMO: '1'
+        run: |
+          npm ci
+          npm run build -- --base=./
+          node demo.mjs
+          mv dist ../dist/player
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

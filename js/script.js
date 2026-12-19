@@ -11,7 +11,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // Smooth interactive play preview button
   const previewBtn = document.getElementById('preview-btn');
   if (previewBtn) {
-    const audio = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3');
+    const audio = new Audio();
+    audio.preload = 'none';
+    audio.src = import.meta.env.VITE_PREVIEW_URL || 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
     const refresh = () => {
       previewBtn.textContent = audio.paused ? '▶ Listen Preview' : '❚❚ Pause Preview';
       previewBtn.classList.toggle('bg-purple-500', !audio.paused);
